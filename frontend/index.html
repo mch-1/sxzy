@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能文化平台 v2.0</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🏛️</span>
+                <div class="logo-text">
+                    <h1>智能文化平台</h1>
+                    <span class="version">v2.0</span>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="home">🏠 首页</button>
+                <button class="nav-btn" data-tab="chat">🤖 智能问答</button>
+                <button class="nav-btn" data-tab="routes">🗺️ 路线推荐</button>
+                <button class="nav-btn" data-tab="generate">📝 内容生成</button>
+                <button class="nav-btn" data-tab="favorites">⭐ 收藏</button>
+            </nav>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <section id="home-section" class="section active">
+                <div class="home-hero">
+                    <h2>🏛️ 智能文化平台</h2>
+                    <p>集智能问答、文化路线推荐、内容生成于一体的文化探索平台</p>
+                </div>
+                <div class="stats-grid" id="stats-grid">
+                    <!-- 动态加载 -->
+                </div>
+                <div class="quick-access">
+                    <h3>🚀 快速入口</h3>
+                    <div class="quick-cards">
+                        <div class="quick-card" onclick="switchTab('chat')">
+                            <span class="icon">🤖</span>
+                            <h4>智能问答</h4>
+                            <p>五大维度深入解答</p>
+                        </div>
+                        <div class="quick-card" onclick="switchTab('routes')">
+                            <span class="icon">🗺️</span>
+                            <h4>路线推荐</h4>
+                            <p>精选文化路线</p>
+                        </div>
+                        <div class="quick-card" onclick="switchTab('generate')">
+                            <span class="icon">📝</span>
+                            <h4>内容生成</h4>
+                            <p>AI智能创作</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 智能问答 -->
+            <section id="chat-section" class="section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>🤖 智能文化问答</h2>
+                        <p class="subtitle">输入文化关键词，探索地方文化的深厚底蕴</p>
+                        <div class="chat-modes">
+                            <button class="mode-btn active" data-mode="culture" onclick="setChatMode('culture')">文化</button>
+                            <button class="mode-btn" data-mode="guide" onclick="setChatMode('guide')">导览</button>
+                            <button class="mode-btn" data-mode="story" onclick="setChatMode('story')">故事</button>
+                            <button class="mode-btn" data-mode="route" onclick="setChatMode('route')">路线</button>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot">
+                            <div class="avatar">🏛️</div>
+                            <div class="message-content">
+                                <p>您好！我是智能文化助手，可以为您介绍：</p>
+                                <div class="quick-topics">
+                                    <span class="topic-tag" onclick="quickQuestion('茶文化')">🍵 茶文化</span>
+                                    <span class="topic-tag" onclick="quickQuestion('书法艺术')">🖌️ 书法艺术</span>
+                                    <span class="topic-tag" onclick="quickQuestion('传统节日')">🏮 传统节日</span>
+                                    <span class="topic-tag" onclick="quickQuestion('地方美食')">🍜 地方美食</span>
+                                </div>
+                                <p class="hint">💡 试试问我关于文化、路线或内容创作的问题</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="输入您的问题..." autocomplete="off">
+                        <button id="send-btn" onclick="sendMessage()">发送</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 路线推荐 -->
+            <section id="routes-section" class="section">
+                <div class="section-header">
+                    <h2>🗺️ 文化之旅路线</h2>
+                    <p class="subtitle">精心设计的主题文化旅游路线，体验地方文化精髓</p>
+                </div>
+                
+                <!-- AI智能路线推荐 -->
+                <div class="smart-route-section">
+                    <h3>🤖 AI智能规划</h3>
+                    <p class="smart-hint">告诉AI您的旅行需求，获得个性化路线推荐</p>
+                    
+                    <div class="smart-route-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>出发地</label>
+                                <input type="text" id="smart-departure" placeholder="例如：上海、北京、广州...">
+                            </div>
+                            <div class="form-group">
+                                <label>想去的地方</label>
+                                <input type="text" id="smart-destination" placeholder="例如：景德镇、苏州、杭州...">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>游玩天数</label>
+                                <select id="smart-duration">
+                                    <option value="">选择天数</option>
+                                    <option value="1">1天</option>
+                                    <option value="2">2天</option>
+                                    <option value="3">3天</option>
+                                    <option value="4">4天</option>
+                                    <option value="5">5天及以上</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>出发日期</label>
+                                <input type="date" id="smart-date">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>个人偏好</label>
+                                <select id="smart-preferences">
+                                    <option value="">选择偏好</option>
+                                    <option value="文化历史">文化历史</option>
+                                    <option value="美食物拍">美食物拍</option>
+                                    <option value="摄影">摄影</option>
+                                    <option value="休闲度假">休闲度假</option>
+                                    <option value="亲子">亲子游</option>
+                                    <option value="探险">探险挑战</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>难度偏好</label>
+                                <select id="smart-difficulty">
+                                    <option value="">选择难度</option>
+                                    <option value="轻松">轻松休闲</option>
+                                    <option value="适中">适中平衡</option>
+                                    <option value="挑战">挑战探索</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>预算</label>
+                                <select id="smart-budget">
+                                    <option value="">选择预算</option>
+                                    <option value="经济">经济实惠</option>
+                                    <option value="中等">中等消费</option>
+                                    <option value="豪华">品质豪华</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>同行人</label>
+                                <select id="smart-travelers">
+                                    <option value="">选择同行人</option>
+                                    <option value="独自">独自旅行</option>
+                                    <option value="情侣">情侣出行</option>
+                                    <option value="家庭">家庭出游</option>
+                                    <option value="朋友">朋友结伴</option>
+                                    <option value="团队">团队旅行</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="smart-route-btn" onclick="getSmartRoute()">
+                            🚀 AI智能规划路线
+                        </button>
+                    </div>
+                    <div class="smart-result" id="smart-result" style="display:none;"></div>
+                </div>
+                
+                <!-- 路线筛选 -->
+                <div class="route-filters">
+                    <h3>📋 精选路线库</h3>
+                    <div class="filter-controls">
+                        <select id="route-days">
+                            <option value="">游玩天数</option>
+                            <option value="2">2天</option>
+                            <option value="3">3天</option>
+                            <option value="4">4天</option>
+                        </select>
+                        <select id="route-difficulty">
+                            <option value="">难度级别</option>
+                            <option value="初级">初级</option>
+                            <option value="中级">中级</option>
+                            <option value="高级">高级</option>
+                        </select>
+                        <button class="filter-btn" onclick="filterRoutes()">筛选</button>
+                    </div>
+                </div>
+                <div class="routes-list" id="routes-list"></div>
+            </section>
+
+            <!-- 内容生成 -->
+            <section id="generate-section" class="section">
+                <div class="section-header">
+                    <h2>📝 AI内容生成</h2>
+                    <p class="subtitle">让AI为您创作高质量的文化内容</p>
+                </div>
+                <div class="generate-form">
+                    <div class="form-group full">
+                        <label>主题</label>
+                        <input type="text" id="gen-topic" placeholder="例如：景德镇陶瓷文化、茅台酒历史、川剧变脸...">
+                    </div>
+                    <div class="form-group">
+                        <label>内容类型</label>
+                        <select id="gen-type">
+                            <option value="article">详细介绍文章</option>
+                            <option value="story">民间故事/传说</option>
+                            <option value="itinerary">旅游路线规划</option>
+                            <option value="introduction">通俗易懂介绍</option>
+                            <option value="poem">古风诗词/对联</option>
+                            <option value="quiz">知识问答题目</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>内容长度</label>
+                        <select id="gen-length">
+                            <option value="short">简短</option>
+                            <option value="medium" selected>中等</option>
+                            <option value="long">详细</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <button class="generate-btn" onclick="generateContent()">🚀 开始生成</button>
+                    </div>
+                </div>
+                <div class="generated-content" id="generated-content">
+                    <div class="placeholder">
+                        <span class="icon">📝</span>
+                        <p>生成的内容将显示在这里...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 收藏 -->
+            <section id="favorites-section" class="section">
+                <div class="section-header">
+                    <h2>⭐ 我的收藏</h2>
+                    <p class="subtitle">收藏您感兴趣的文化内容，方便下次查看</p>
+                </div>
+                <div class="favorites-list" id="favorites-list">
+                    <div class="empty-state">
+                        <span class="icon">⭐</span>
+                        <p>暂无收藏内容<br>快去探索感兴趣的文化吧！</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 详情弹窗 -->
+            <div class="modal" id="detail-modal">
+                <div class="modal-content">
+                    <span class="close-btn" onclick="closeModal()">&times;</span>
+                    <div id="modal-body"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>智能文化平台 v2.0 © 2024 | 传承非遗 · 弘扬文化</p>
+        </footer>
+    </div>
+
+    <script>
+        // API基础URL
+        const API_BASE = 'http://localhost:8000/api';
+        
+        // 当前状态
+        let currentTab = 'home';
+        let currentChatMode = 'culture';
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+        });
+
+        // 切换标签
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`${tab}-section`).classList.add('active');
+            
+            if (tab === 'routes') loadRoutes();
+            if (tab === 'favorites') loadFavorites();
+        }
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                const grid = document.getElementById('stats-grid');
+                grid.innerHTML = Object.entries(data.stats).map(([key, value]) => `
+                    <div class="stat-card">
+                        <span class="stat-value">${value}</span>
+                        <span class="stat-label">${key}</span>
+                    </div>
+                `).join('');
+            } catch (e) {
+                document.getElementById('stats-grid').innerHTML = '<p class="error">请先启动后端服务</p>';
+            }
+        }
+
+        // ============ 智能问答 ============
+        function setChatMode(mode) {
+            currentChatMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            const loadingMsg = addMessage('思考中...', 'bot', true);
+
+            try {
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message})
+                });
+                const data = await response.json();
+                loadingMsg.remove();
+                addMessage(data.answer, 'bot');
+            } catch (error) {
+                loadingMsg.remove();
+                addMessage('抱歉，服务暂时不可用，请检查后端是否运行。', 'bot');
+            }
+        }
+
+        function addMessage(content, type, isLoading = false) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            
+            if (isLoading) {
+                div.innerHTML = `<div class="avatar">🏛️</div><div class="message-content"><p>${content}</p></div>`;
+            } else if (type === 'bot') {
+                div.innerHTML = `<div class="avatar">🏛️</div><div class="message-content">${formatContent(content)}</div>`;
+            } else {
+                div.innerHTML = `<div class="message-content user-msg">${content}</div>`;
+            }
+            
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return div;
+        }
+
+        function formatContent(content) {
+            return content
+                .replace(/\n/g, '<br>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        function quickQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // ============ 路线推荐 ============
+        async function loadRoutes() {
+            try {
+                const response = await fetch(`${API_BASE}/routes`);
+                const routes = await response.json();
+                const list = document.getElementById('routes-list');
+                list.innerHTML = routes.map(route => `
+                    <div class="route-card">
+                        <div class="route-header">
+                            <div class="route-title">
+                                <h3>🗺️ ${route.名称}</h3>
+                                <span class="difficulty ${route.难度}">${route.难度}</span>
+                            </div>
+                            <div class="route-meta">
+                                <span>⏱️ ${route.天数}天</span>
+                                <span>💰 ${route.预算参考}</span>
+                            </div>
+                        </div>
+                        <div class="route-days">
+                            ${route.路线.map(day => `
+                                <div class="day-item">
+                                    <h4>Day ${day.天数} - ${day.主题}</h4>
+                                    <p>${day.景点.join(' → ')}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${route.特色体验 ? `
+                        <div class="route-exp">
+                            <h5>✨ 特色体验</h5>
+                            <div class="tags">
+                                ${route.特色体验.map(e => `<span class="tag">${e}</span>`).join('')}
+                            </div>
+                        </div>` : ''}
+                        <div class="route-footer">
+                            <span class="crowd">👥 ${route.适合人群}</span>
+                            <button class="collect-btn" onclick="toggleFavorite('${route.id}', '${route.名称}', '路线')">☆ 收藏</button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                document.getElementById('routes-list').innerHTML = '<p class="error">加载失败</p>';
+            }
+        }
+
+        function filterRoutes() {
+            // 简化版：重新加载
+            loadRoutes();
+        }
+
+        // ============ AI智能路线推荐 ============
+        async function getSmartRoute() {
+            const departure = document.getElementById('smart-departure').value.trim();
+            const destination = document.getElementById('smart-destination').value.trim();
+            const duration = document.getElementById('smart-duration').value;
+            const date = document.getElementById('smart-date').value;
+            const preferences = document.getElementById('smart-preferences').value;
+            const difficulty = document.getElementById('smart-difficulty').value;
+            const budget = document.getElementById('smart-budget').value;
+            const travelers = document.getElementById('smart-travelers').value;
+            
+            const resultDiv = document.getElementById('smart-result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div class="loading"><span class="spinner"></span>AI正在为您规划路线...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/routes/smart-recommend`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        departure: departure || null,
+                        destination: destination || null,
+                        start_date: date || null,
+                        duration: duration ? parseInt(duration) : null,
+                        preferences: preferences || null,
+                        difficulty: difficulty || null,
+                        budget: budget || null,
+                        travelers: travelers || null
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.ai_recommendation) {
+                    const rec = data.ai_recommendation;
+                    let html = '<div class="ai-route-result">';
+                    
+                    // 显示AI生成的路线
+                    if (rec.summary) {
+                        html += `<div class="ai-summary"><h4>📍 ${rec.summary}</h4></div>`;
+                    }
+                    
+                    if (rec.highlights && rec.highlights.length > 0) {
+                        html += `<div class="ai-highlights"><h5>✨ 推荐亮点</h5><div class="tags">`;
+                        rec.highlights.forEach(h => html += `<span class="tag">${h}</span>`);
+                        html += '</div></div>';
+                    }
+                    
+                    if (rec.route && rec.route.每日行程) {
+                        html += `<div class="ai-itinerary"><h5>📅 行程安排</h5>`;
+                        rec.route.每日行程.forEach(day => {
+                            html += `
+                            <div class="day-card">
+                                <div class="day-header">Day ${day.day} - ${day.主题}</div>
+                                <div class="day-content">
+                                    <p><strong>🌅 上午：</strong>${day.上午}</p>
+                                    <p><strong>☀️ 下午：</strong>${day.下午}</p>
+                                    ${day.晚上 ? `<p><strong>🌙 晚上：</strong>${day.晚上}</p>` : ''}
+                                    ${day.住宿 ? `<p><strong>🏨 住宿：</strong>${day.住宿}</p>` : ''}
+                                    ${day.tips ? `<p><strong>💡 小贴士：</strong>${day.tips}</p>` : ''}
+                                </div>
+                            </div>`;
+                        });
+                        html += '</div>';
+                    }
+                    
+                    if (rec.budget_tips) {
+                        html += `<div class="ai-budget"><h5>💰 预算建议</h5><p>${rec.budget_tips}</p></div>`;
+                    }
+                    
+                    if (rec.precautions && rec.precautions.length > 0) {
+                        html += `<div class="ai-precautions"><h5>⚠️ 注意事项</h5><ul>`;
+                        rec.precautions.forEach(p => html += `<li>${p}</li>`);
+                        html += '</ul></div>';
+                    }
+                    
+                    if (rec.cultural_experiences && rec.cultural_experiences.length > 0) {
+                        html += `<div class="ai-culture"><h5>🎭 文化体验</h5><div class="tags">`;
+                        rec.cultural_experiences.forEach(e => html += `<span class="tag highlight">${e}</span>`);
+                        html += '</div></div>';
+                    }
+                    
+                    html += '</div>';
+                    resultDiv.innerHTML = html;
+                    
+                } else {
+                    // 如果AI不可用，显示匹配路线
+                    if (data.matched_routes && data.matched_routes.length > 0) {
+                        resultDiv.innerHTML = `<div class="ai-fallback"><h4>📋 以下是为您筛选的路线</h4>
+                        ${data.matched_routes.map(route => `
+                            <div class="route-card" onclick="showRouteDetail('${route.id}')">
+                                <h4>${route.名称}</h4>
+                                <p>${route.天数}天 · ${route.难度}</p>
+                            </div>
+                        `).join('')}
+                        </div>`;
+                    } else {
+                        resultDiv.innerHTML = '<p class="error">未找到符合条件的路线</p>';
+                    }
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="error">路线规划失败，请稍后重试</p>';
+            }
+        }
+
+        // ============ 内容生成 ============
+        async function generateContent() {
+            const topic = document.getElementById('gen-topic').value.trim();
+            if (!topic) {
+                alert('请输入主题');
+                return;
+            }
+
+            const contentDiv = document.getElementById('generated-content');
+            contentDiv.innerHTML = '<div class="loading"><span class="icon">⏳</span><p>正在生成内容，请稍候...</p></div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/generate`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        topic,
+                        content_type: document.getElementById('gen-type').value,
+                        length: document.getElementById('gen-length').value
+                    })
+                });
+                const data = await response.json();
+                contentDiv.innerHTML = `<div class="generated-text"><pre>${data.content}</pre><button class="copy-btn" onclick="copyContent()">复制内容</button></div>`;
+            } catch (error) {
+                contentDiv.innerHTML = '<p class="error">生成失败</p>';
+            }
+        }
+
+        function copyContent() {
+            const text = document.querySelector('.generated-text pre').innerText;
+            navigator.clipboard.writeText(text);
+            alert('已复制到剪贴板！');
+        }
+
+        // ============ 收藏 ============
+        let favorites = [];
+
+        async function loadFavorites() {
+            try {
+                const response = await fetch(`${API_BASE}/favorites`);
+                favorites = await response.json();
+                const list = document.getElementById('favorites-list');
+                if (favorites.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <span class="icon">⭐</span>
+                            <p>暂无收藏内容<br>快去探索感兴趣的文化吧！</p>
+                        </div>
+                    `;
+                } else {
+                    list.innerHTML = favorites.map(f => `
+                        <div class="favorite-item">
+                            <span class="icon">${f.type === '非遗项目' ? '📚' : '🗺️'}</span>
+                            <div class="fav-info">
+                                <h4>${f.name}</h4>
+                                <span>${f.type}</span>
+                            </div>
+                            <button class="remove-btn" onclick="removeFavorite('${f.id}')">×</button>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {}
+        }
+
+        async function toggleFavorite(id, name, type) {
+            try {
+                await fetch(`${API_BASE}/favorites`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({id, name, type})
+                });
+                loadFavorites();
+            } catch (error) {}
+        }
+
+        async function removeFavorite(id) {
+            try {
+                await fetch(`${API_BASE}/favorites/${id}`, {method: 'DELETE'});
+                loadFavorites();
+            } catch (error) {}
+        }
+
+        // ============ 弹窗 ============
+        function showModal(item) {
+            const modal = document.getElementById('detail-modal');
+            const body = document.getElementById('modal-body');
+            
+            let craftsHtml = '';
+            if (item.工艺流程 && item.工艺流程.主要工序) {
+                craftsHtml = item.工艺流程.主要工序.map(step => 
+                    `<li><strong>${step.步骤}. ${step.名称}</strong>：${step.描述}</li>`
+                ).join('');
+            }
+            
+            body.innerHTML = `
+                <h2>${item.名称}</h2>
+                <span class="modal-tag">${item.get('级别', '非物质文化遗产')}</span>
+                <div class="detail-section">
+                    <h3>🏛️ 文化背景</h3>
+                    <p>${item.文化背景}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>👤 关联人物</h3>
+                    <ul class="people-list">
+                        ${item.关联人物.map(p => `<li><strong>${p.姓名}</strong>（${p.时代}）：${p.贡献}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>📜 历史故事</h3>
+                    <ul>
+                        ${item.历史故事.map(s => `<li><strong>${s.时间 || s.event || ''}</strong>：${s.事件 || ''}</li>`).join('')}
+                    </ul>
+                </div>
+                ${craftsHtml ? `
+                <div class="detail-section">
+                    <h3>🔨 工艺流程 ${item.工艺流程.核心工艺 || ''}</h3>
+                    <p>共${item.工艺流程.工序数}道工序</p>
+                    <ul class="craft-list">${craftsHtml}</ul>
+                </div>` : ''}
+                <div class="detail-section">
+                    <h3>🎯 地域特色</h3>
+                    <p><strong>📍 位置：</strong>${item.位置}</p>
+                    <p><strong>🎁 特产：</strong>${item.地域特色?.特产?.join('、')}</p>
+                    <p><strong>🍜 美食：</strong>${item.地域特色?.美食?.join('、')}</p>
+                    <p><strong>🏞️ 景点：</strong>${item.地域特色?.景点?.join('、')}</p>
+                </div>
+                ${item.传承现状 ? `<div class="detail-section"><h3>📊 传承现状</h3><p>${item.传承现状}</p></div>` : ''}
+            `;
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('detail-modal');
+            if (event.target === modal) closeModal();
+        }
+    </script>
+</body>
+</html>
